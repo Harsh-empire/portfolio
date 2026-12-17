@@ -7,10 +7,10 @@ import { FadeUp, StaggeredHeading } from "@/components/FadeUp";
 import { useScroll, MotionValue } from "framer-motion";
 
 const technologies = [
-  "java", "python", "ai/ml", "kafka", "docker", "react", "aws", "rust"
+  "python", "java", "dart", "fastapi", "ollama", "tflite", "kafka", "docker"
 ];
 
-function SatelliteNode({ tech, position, index }: { tech: string; position: THREE.Vector3; index: number }) {
+function SatelliteNode({ position }: { position: THREE.Vector3 }) {
   const meshRef = useRef<THREE.Mesh>(null);
   const lineRef = useRef<any>(null);
   const { mouse, raycaster, camera } = useThree();
@@ -25,192 +25,204 @@ function SatelliteNode({ tech, position, index }: { tech: string; position: THRE
 
     if (meshRef.current && lineRef.current) {
       const d = position.distanceTo(target);
-      const intensity = Math.max(0.1, 1 - d / 3.5);
+      const intensity = Math.max(0.15, 1 - d / 3.5);
 
-      const scale = 1 + intensity * 1.5;
+      const scale = 1 + intensity * 1.4;
       meshRef.current.scale.setScalar(scale);
 
       const mat = meshRef.current.material as THREE.MeshStandardMaterial;
-      mat.emissiveIntensity = intensity * 2;
+      mat.emissiveIntensity = intensity * 2.2;
 
       const lineMat = lineRef.current.material;
-      lineMat.opacity = intensity;
+      lineMat.opacity = intensity * 0.6;
     }
   });
 
   return (
     <group>
-      <Line ref={lineRef} points={points} color="white" lineWidth={1} transparent opacity={0.1} />
+      <Line ref={lineRef} points={points} color="#00ffcc" lineWidth={1} transparent opacity={0.15} />
       <mesh ref={meshRef} position={position}>
-        <sphereGeometry args={[0.1, 16, 16]} />
-        <meshStandardMaterial color="#ffffff" emissive="#ffffff" emissiveIntensity={0.1} />
+        <sphereGeometry args={[0.085, 16, 16]} />
+        <meshStandardMaterial color="#ffffff" emissive="#00ffcc" emissiveIntensity={0.4} />
       </mesh>
     </group>
   );
 }
 
-function CubeSwarmGlobe({ scrollProgress }: { scrollProgress: MotionValue<number> }) {
-  const meshRef = useRef<THREE.InstancedMesh>(null);
-  const groupRef = useRef<THREE.Group>(null);
+function ParticleGlobe({ scrollProgress }: { scrollProgress: MotionValue<number> }) {
+  const pointsRef = useRef<THREE.Points>(null);
   const [isHovered, setIsHovered] = useState(false);
-  
-  const numCubes = 3000;
-  
-  // Create organic noise-based scattered positions and colors
-  const { formedPositions, scatteredPositions, startColors, endColors } = useMemo(() => {
-    const fPos = new Float32Array(numCubes * 3);
-    const sPos = new Float32Array(numCubes * 3);
-    const sCol = new Float32Array(numCubes * 3);
-    const eCol = new Float32Array(numCubes * 3);
+  const { mouse, raycaster, camera } = useThree();
 
-    const icosa = new THREE.IcosahedronGeometry(1.6, 5);
-    const sphere = new THREE.SphereGeometry(1.55, 32, 32);
+  const hitPlane = useMemo(() => new THREE.Plane(new THREE.Vector3(0, 0, 1), 0), []);
+  const cursorWorld = useMemo(() => new THREE.Vector3(999, 999, 999), []);
 
-    const icosaPos = icosa.attributes.position.array;
-    const spherePos = sphere.attributes.position.array;
+  const numParticles = 5500;
 
-    const raOneColors = [
-      new THREE.Color("#2a0a0a"), // Very dark red/black
-      new THREE.Color("#cc1111"), // Bright deep red
-      new THREE.Color("#ff2200"), // Glowing neon orange/red
-      new THREE.Color("#050505"), // Almost Pure Black
-      new THREE.Color("#ff0000")  // Pure Red
+  const { formedPositions, scatteredPositions, colors } = useMemo(() => {
+    const fPos = new Float32Array(numParticles * 3);
+    const sPos = new Float32Array(numParticles * 3);
+    const cols = new Float32Array(numParticles * 3);
+
+    const palette = [
+      new THREE.Color("#ffffff"),
+      new THREE.Color("#d4d4d8"),
+      new THREE.Color("#00ffcc"),
+      new THREE.Color("#ff6b35"),
+      new THREE.Color("#a1a1aa"),
     ];
 
-    for (let i = 0; i < numCubes; i++) {
-      // Formed End Position
-      const isOuter = i % 3 !== 0; 
-      const arr = isOuter ? icosaPos : spherePos;
-      const pointIdx = Math.floor(Math.random() * (arr.length / 3)) * 3;
-      
-      const noise = 0.02 * (Math.random() - 0.5);
-      const fx = arr[pointIdx] + noise;
-      const fy = arr[pointIdx+1] + noise;
-      const fz = arr[pointIdx+2] + noise;
-      
-      fPos[i*3] = fx;
-      fPos[i*3+1] = fy;
-      fPos[i*3+2] = fz;
+    for (let i = 0; i < numParticles; i++) {
+      const i3 = i * 3;
+      const phi = Math.acos(1 - (2 * (i + 0.5)) / numParticles);
+      const theta = Math.PI * (1 + Math.sqrt(5)) * i;
 
-      // Pseudo-random organic turbulence (simulating Simplex noise)
-      const length = Math.sqrt(fx*fx + fy*fy + fz*fz);
-      const nx = fx / length;
-      const ny = fy / length;
-      const nz = fz / length;
-      
-      const turbulence = 4 + Math.sin(fx * 4) + Math.cos(fy * 4) + Math.sin(fz * 4);
-      const pushOut = radius => radius * turbulence * 1.5;
+      // Outer shell + inner neural core
+      const isInner = i % 4 === 0;
+      const baseR = isInner ? 1.15 : 1.78;
+      const ripple = 0.05 * Math.sin(phi * 6.0) * Math.cos(theta * 5.0);
+      const r = baseR + ripple;
 
-      sPos[i*3] = nx * pushOut(10) + (Math.random() - 0.5) * 5;
-      sPos[i*3+1] = ny * pushOut(10) + (Math.random() - 0.5) * 5;
-      sPos[i*3+2] = nz * pushOut(10) + (Math.random() - 0.5) * 5;
+      const fx = r * Math.sin(phi) * Math.cos(theta);
+      const fy = r * Math.cos(phi);
+      const fz = r * Math.sin(phi) * Math.sin(theta);
 
-      // Assign the Ra.One permanent color to this cube
-      const c = raOneColors[Math.floor(Math.random() * raOneColors.length)];
-      
-      sCol[i*3] = c.r;
-      sCol[i*3+1] = c.g;
-      sCol[i*3+2] = c.b;
+      fPos[i3] = fx;
+      fPos[i3 + 1] = fy;
+      fPos[i3 + 2] = fz;
 
-      eCol[i*3] = c.r;
-      eCol[i*3+1] = c.g;
-      eCol[i*3+2] = c.b;
+      const turbulence = 2.6 + Math.sin(fx * 3) + Math.cos(fy * 3);
+      sPos[i3] = fx * turbulence + (Math.random() - 0.5) * 1.4;
+      sPos[i3 + 1] = fy * turbulence + (Math.random() - 0.5) * 1.4;
+      sPos[i3 + 2] = fz * turbulence + (Math.random() - 0.5) * 1.4;
+
+      const pick =
+        i % 11 === 0
+          ? palette[2]
+          : i % 19 === 0
+          ? palette[3]
+          : i % 3 === 0
+          ? palette[0]
+          : palette[1];
+      cols[i3] = pick.r;
+      cols[i3 + 1] = pick.g;
+      cols[i3 + 2] = pick.b;
     }
-    
-    return { formedPositions: fPos, scatteredPositions: sPos, startColors: sCol, endColors: eCol };
+
+    return { formedPositions: fPos, scatteredPositions: sPos, colors: cols };
   }, []);
 
-  const dummy = useMemo(() => new THREE.Object3D(), []);
-  const tempColor = useMemo(() => new THREE.Color(), []);
-  
-  // Track hover state for explosive animation
+  const currentPositions = useMemo(() => new Float32Array(scatteredPositions), [scatteredPositions]);
   const hoverProgressRef = useRef(0);
 
   useFrame((state, delta) => {
-    if (!meshRef.current) return;
-    
+    if (!pointsRef.current) return;
+    const t = state.clock.getElapsedTime();
+
     // Scroll progress (forms the globe)
     const rawProgress = scrollProgress.get();
     const scrollT = Math.min(Math.max(rawProgress * 1.5, 0), 1);
-    const formedProgress = scrollT < 0.5 ? 2 * scrollT * scrollT : -1 + (4 - 2 * scrollT) * scrollT; // easeInOut
+    const formedProgress =
+      scrollT < 0.5 ? 2 * scrollT * scrollT : -1 + (4 - 2 * scrollT) * scrollT;
 
-    // Hover explosion progress (scatters it back out smoothly)
+    // Hover explosion progress (scatters dots back out into swirling cloud smoothly)
     const targetHover = isHovered ? 1 : 0;
-    hoverProgressRef.current += (targetHover - hoverProgressRef.current) * 8 * delta; // Spring-like ease
-    
-    // Final progress: 1 means fully formed. 0 means scattered.
-    // When hovered, progress drops towards 0 (scattered)
+    hoverProgressRef.current += (targetHover - hoverProgressRef.current) * Math.min(1, 8 * delta);
+
+    // Final progress: 1 = fully formed globe, 0 = exploded/scattered particle cloud
     const finalProgress = formedProgress * (1 - hoverProgressRef.current);
 
-    if (groupRef.current) {
-      groupRef.current.rotation.y = state.clock.getElapsedTime() * 0.15;
-      groupRef.current.rotation.x = Math.sin(state.clock.getElapsedTime() * 0.1) * 0.1;
+    pointsRef.current.rotation.y = t * 0.16;
+    pointsRef.current.rotation.x = Math.sin(t * 0.25) * 0.1;
+
+    if (isHovered) {
+      raycaster.setFromCamera(mouse, camera);
+      raycaster.ray.intersectPlane(hitPlane, cursorWorld);
+    } else {
+      cursorWorld.set(999, 999, 999);
     }
 
-    for (let i = 0; i < numCubes; i++) {
-      const idx = i * 3;
-      
-      // Interpolate position from Scattered -> Formed
-      dummy.position.set(
-        THREE.MathUtils.lerp(scatteredPositions[idx], formedPositions[idx], finalProgress),
-        THREE.MathUtils.lerp(scatteredPositions[idx+1], formedPositions[idx+1], finalProgress),
-        THREE.MathUtils.lerp(scatteredPositions[idx+2], formedPositions[idx+2], finalProgress)
-      );
+    const posAttr = pointsRef.current.geometry.attributes
+      .position as THREE.BufferAttribute;
+    const arr = posAttr.array as Float32Array;
 
-      dummy.rotation.x = (1 - finalProgress) * (state.clock.elapsedTime * 2 + i);
-      dummy.rotation.y = (1 - finalProgress) * (state.clock.elapsedTime * 2 + i);
-      
-      const s = THREE.MathUtils.lerp(0.12, 0.06, finalProgress);
-      dummy.scale.setScalar(s);
+    const invMatrix = new THREE.Matrix4().copy(pointsRef.current.matrixWorld).invert();
+    const localCursor = cursorWorld.clone().applyMatrix4(invMatrix);
 
-      dummy.updateMatrix();
-      meshRef.current.setMatrixAt(i, dummy.matrix);
+    for (let i = 0; i < numParticles; i++) {
+      const i3 = i * 3;
+      const scatterSwirl = (1 - finalProgress) * Math.sin(t * 1.8 + i * 0.05) * 0.25;
+      let tx = THREE.MathUtils.lerp(scatteredPositions[i3] + scatterSwirl, formedPositions[i3], finalProgress);
+      let ty = THREE.MathUtils.lerp(scatteredPositions[i3 + 1] - scatterSwirl, formedPositions[i3 + 1], finalProgress);
+      let tz = THREE.MathUtils.lerp(scatteredPositions[i3 + 2] + scatterSwirl, formedPositions[i3 + 2], finalProgress);
 
-      tempColor.setRGB(
-        THREE.MathUtils.lerp(startColors[idx], endColors[idx], finalProgress),
-        THREE.MathUtils.lerp(startColors[idx+1], endColors[idx+1], finalProgress),
-        THREE.MathUtils.lerp(startColors[idx+2], endColors[idx+2], finalProgress)
-      );
-      meshRef.current.setColorAt(i, tempColor);
+      // Subtle living pulse
+      const pulse = Math.sin(t * 1.6 + i * 0.015) * 0.025;
+      tx += pulse;
+      ty += pulse;
+
+      // Smooth cursor ripple displacement on hover
+      if (isHovered) {
+        const dx = arr[i3] - localCursor.x;
+        const dy = arr[i3 + 1] - localCursor.y;
+        const dz = arr[i3 + 2] - localCursor.z;
+        const distSq = dx * dx + dy * dy + dz * dz;
+        if (distSq < 1.6 && distSq > 0.0001) {
+          const dist = Math.sqrt(distSq);
+          const force = (1.26 - dist) * 0.45;
+          tx += (dx / dist) * force;
+          ty += (dy / dist) * force;
+          tz += (dz / dist) * force + Math.sin(t * 8 - dist * 5) * 0.08;
+        }
+      }
+
+      arr[i3] += (tx - arr[i3]) * 0.12;
+      arr[i3 + 1] += (ty - arr[i3 + 1]) * 0.12;
+      arr[i3 + 2] += (tz - arr[i3 + 2]) * 0.12;
     }
-    
-    meshRef.current.instanceMatrix.needsUpdate = true;
-    if (meshRef.current.instanceColor) {
-      meshRef.current.instanceColor.needsUpdate = true;
-    }
+
+    posAttr.needsUpdate = true;
   });
 
   return (
-    <group 
-      ref={groupRef}
+    <group
       onPointerEnter={() => setIsHovered(true)}
       onPointerLeave={() => setIsHovered(false)}
     >
       <mesh visible={false}>
-        <sphereGeometry args={[2.5, 16, 16]} />
+        <sphereGeometry args={[2.3, 16, 16]} />
         <meshBasicMaterial transparent opacity={0} />
       </mesh>
 
-      <instancedMesh ref={meshRef} args={[undefined, undefined, numCubes]}>
-        <boxGeometry args={[1, 1, 1]} />
-        <meshPhysicalMaterial 
-          color="#ffffff" 
-          roughness={0.3} 
-          metalness={0.5} 
-          clearcoat={1}
-          clearcoatRoughness={0.2}
+      <points ref={pointsRef}>
+        <bufferGeometry>
+          <bufferAttribute attach="attributes-position" args={[currentPositions, 3]} />
+          <bufferAttribute attach="attributes-color" args={[colors, 3]} />
+        </bufferGeometry>
+        <pointsMaterial
+          size={0.032}
+          vertexColors
+          transparent
+          opacity={0.88}
+          sizeAttenuation
+          depthWrite={false}
+          blending={THREE.AdditiveBlending}
         />
-      </instancedMesh>
+      </points>
     </group>
   );
 }
 
 function NeuralNetwork({ scrollProgress }: { scrollProgress: MotionValue<number> }) {
+  const { viewport } = useThree();
+  const isWide = viewport.width > 7.5;
+  const offsetX = isWide ? 2.1 : 0;
+
   const nodes = useMemo(() => {
     return technologies.map((tech, i) => {
       const phi = Math.acos(-1 + (2 * i) / technologies.length);
       const theta = Math.sqrt(technologies.length * Math.PI) * phi;
-      const radius = 2.7;
+      const radius = 2.45;
       return {
         position: new THREE.Vector3(
           radius * Math.cos(theta) * Math.sin(phi),
@@ -223,10 +235,10 @@ function NeuralNetwork({ scrollProgress }: { scrollProgress: MotionValue<number>
   }, []);
 
   return (
-    <group>
-      <CubeSwarmGlobe scrollProgress={scrollProgress} />
+    <group position={[offsetX, isWide ? 0 : -0.6, 0]}>
+      <ParticleGlobe scrollProgress={scrollProgress} />
       {nodes.map((node, i) => (
-        <SatelliteNode key={i} tech={node.label} position={node.position} index={i} />
+        <SatelliteNode key={i} position={node.position} />
       ))}
     </group>
   );
@@ -234,54 +246,63 @@ function NeuralNetwork({ scrollProgress }: { scrollProgress: MotionValue<number>
 
 export default function DigitalBrainSection() {
   const containerRef = useRef<HTMLDivElement>(null);
-  
+
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start end", "center center"],
   });
 
   return (
-    <section ref={containerRef} id="brain" className="relative w-full min-h-screen bg-black/85 backdrop-blur-sm border-t border-white/5 flex flex-col lg:flex-row items-center font-readex py-32 px-6 md:px-10 max-w-7xl mx-auto gap-12">
-      {/* Left Content */}
-      <div className="w-full lg:w-1/2 flex flex-col items-start z-10">
-        <FadeUp as="div" className="inline-flex items-center gap-2 border border-white/10 rounded-full px-4 py-1.5 bg-white/5 mb-6">
-          <span className="text-white/60 text-[10px] uppercase tracking-widest font-readex">architecture</span>
-        </FadeUp>
-        
-        <StaggeredHeading
-          text="the digital brain."
-          className="text-white font-medium lowercase"
-          style={{
-            fontSize: "clamp(36px, 6vw, 80px)",
-            lineHeight: 0.95,
-            letterSpacing: "-0.04em",
-          }}
-        />
-        
-        <FadeUp delay={0.6} as="p" y={24} className="mt-8">
-          <span className="text-white/60 text-sm md:text-base leading-relaxed lowercase max-w-md block">
-            this dynamic neural model represents my core technical stack. each node is a foundational skill, orbiting a central architecture of distributed systems and scalable engineering.
-          </span>
-        </FadeUp>
-
-        <FadeUp delay={0.8} as="div" className="mt-12 flex flex-wrap gap-3 max-w-lg">
-          {technologies.map((tech) => (
-            <div key={tech} className="px-4 py-2 rounded-full border border-white/10 bg-black/50 text-white/70 text-xs font-readex uppercase tracking-widest backdrop-blur-md">
-              {tech}
-            </div>
-          ))}
-        </FadeUp>
+    <section
+      ref={containerRef}
+      id="brain"
+      className="relative w-full min-h-screen bg-black/85 backdrop-blur-sm border-t border-white/5 flex items-center font-readex py-28 px-6 md:px-10 overflow-hidden"
+    >
+      {/* Full-bleed 3D Canvas across the ENTIRE section so scatter never clips in a box */}
+      <div className="absolute inset-0 w-full h-full z-10 cursor-grab active:cursor-grabbing" data-cursor="drag">
+        <Canvas camera={{ position: [0, 0, 8.6], fov: 44 }} dpr={[1, 2]}>
+          <ambientLight intensity={1.2} />
+          <pointLight position={[10, 10, 10]} intensity={2} color="#ffffff" />
+          <pointLight position={[-10, -10, -10]} intensity={1} color="#00ffcc" />
+          <NeuralNetwork scrollProgress={scrollYProgress} />
+          <OrbitControls enableZoom={false} enablePan={false} autoRotate autoRotateSpeed={0.35} dampingFactor={0.05} />
+        </Canvas>
       </div>
 
-      {/* Right Canvas */}
-      <div className="w-full lg:w-1/2 h-[600px] lg:h-[800px] relative z-20 cursor-grab active:cursor-grabbing" data-cursor="drag">
-        <Canvas camera={{ position: [0, 0, 8], fov: 45 }}>
-          <ambientLight intensity={1.5} />
-          <pointLight position={[10, 10, 10]} intensity={2} color="#ffffff" />
-          <pointLight position={[-10, -10, -10]} intensity={1} color="#a3a3a3" />
-          <NeuralNetwork scrollProgress={scrollYProgress} />
-          <OrbitControls enableZoom={false} enablePan={false} autoRotate autoRotateSpeed={0.5} dampingFactor={0.05} />
-        </Canvas>
+      {/* Left Content */}
+      <div className="relative z-20 max-w-7xl mx-auto w-full pointer-events-none">
+        <div className="w-full lg:w-1/2 flex flex-col items-start">
+          <FadeUp as="div" className="inline-flex items-center gap-2 border border-white/10 rounded-full px-4 py-1.5 bg-white/5 mb-6 backdrop-blur-md">
+            <span className="text-white/60 text-[10px] uppercase tracking-widest font-readex">architecture</span>
+          </FadeUp>
+
+          <StaggeredHeading
+            text="the digital brain."
+            className="text-white font-medium lowercase"
+            style={{
+              fontSize: "clamp(36px, 6vw, 80px)",
+              lineHeight: 0.95,
+              letterSpacing: "-0.04em",
+            }}
+          />
+
+          <FadeUp delay={0.6} as="p" y={24} className="mt-8">
+            <span className="text-white/60 text-sm md:text-base leading-relaxed lowercase max-w-md block">
+              this interactive particle globe maps my core engineering stack—connecting local llms, on-device tflite vision, and high-throughput rest &amp; kafka backends.
+            </span>
+          </FadeUp>
+
+          <FadeUp delay={0.8} as="div" className="mt-12 flex flex-wrap gap-3 max-w-lg pointer-events-auto">
+            {technologies.map((tech) => (
+              <div
+                key={tech}
+                className="px-4 py-2 rounded-full border border-white/10 bg-black/60 text-white/70 text-xs font-readex uppercase tracking-widest backdrop-blur-md"
+              >
+                {tech}
+              </div>
+            ))}
+          </FadeUp>
+        </div>
       </div>
     </section>
   );

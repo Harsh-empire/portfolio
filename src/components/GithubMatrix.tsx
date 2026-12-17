@@ -99,42 +99,139 @@ function ContributionGrid() {
 interface Repo {
   id: number;
   name: string;
-  description: string;
+  description: string | null;
   html_url: string;
   stargazers_count: number;
   forks_count: number;
-  language: string;
+  language: string | null;
   updated_at: string;
 }
 
+const REPO_METADATA: Record<string, { description: string; language?: string; priority?: number }> = {
+  "tokentrim": {
+    description: "TypeScript token optimization and prompt-pruning utility built to keep LLM context windows lean and fast.",
+    language: "TypeScript",
+    priority: 1,
+  },
+  "DermaBot-AI": {
+    description: "Flutter skincare wellness app with on-device TFLite (MobileNetV3Small), ML Kit face detection, barcode matching, and OpenAI Derma-Bot.",
+    language: "Dart",
+    priority: 2,
+  },
+  "IT_Ticket_Triage": {
+    description: "Benchmarked 6 NLP models across 53K English/German tickets into 52 queues; Hybrid DistilBERT + Sentence-BERT reached 93.6% top-3 accuracy.",
+    language: "Python",
+    priority: 3,
+  },
+  "ChargeGuard-AI": {
+    description: "RazorpayAI chargeback-dispute assistant: retrieves SQL transaction/shipping evidence and drafts bank-ready letters via local Ollama LLM.",
+    language: "Python",
+    priority: 4,
+  },
+  "forage-midas": {
+    description: "JPMorgan Chase & Co. Advanced Software Engineering simulation integrating Spring Boot, Apache Kafka, REST APIs, and H2.",
+    language: "Java",
+    priority: 5,
+  },
+  "AI-Autonomous-Software-Agent": {
+    description: "Autonomous AI software engineering agent capable of reasoning, planning, and executing multi-step coding workflows.",
+    language: "Python",
+    priority: 6,
+  },
+  "SmartCropAdvisory": {
+    description: "Machine learning crop advisory platform providing data-driven agricultural recommendations and yield insights.",
+    language: "Python",
+    priority: 7,
+  },
+  "Auralog": {
+    description: "Intelligent logging and audio/signal analytics engine built with Python for structured telemetry.",
+    language: "Python",
+    priority: 8,
+  },
+  "image_processing_project": {
+    description: "Computer vision and digital image processing pipeline implementing filtering, edge detection, and enhancement.",
+    language: "Python",
+    priority: 9,
+  },
+  "KAFKA-INTEGRATION": {
+    description: "Event-driven Apache Kafka messaging integration for real-time distributed data streaming.",
+    language: "Java / Kafka",
+    priority: 10,
+  },
+  "REST-API-Controller": {
+    description: "Enterprise RESTful API controller architecture built with Java and Spring Boot best practices.",
+    language: "Java",
+    priority: 11,
+  },
+  "ProductRecommender": {
+    description: "User-based product recommender built with Apache Mahout and Pearson similarity during EliteTech internship.",
+    language: "Java",
+    priority: 12,
+  },
+  "CHATAPPLICATION": {
+    description: "Real-time multi-client chat app built with Java Sockets and multithreading (one handler thread per client).",
+    language: "Java",
+    priority: 13,
+  },
+};
+
 export default function GithubMatrix() {
   const [repos, setRepos] = useState<Repo[]>([]);
+  const [publicRepoCount, setPublicRepoCount] = useState<number>(22);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     async function fetchRepos() {
-      const fallbackData = [
-        { id: 1, name: "Enterprise-RAG", description: "Retrieval-Augmented Generation pipeline built for high-throughput enterprise knowledge extraction.", html_url: "https://github.com/Harsh-empire", stargazers_count: 14, forks_count: 2, language: "Python", updated_at: new Date().toISOString() },
-        { id: 2, name: "Neural-Analytics", description: "Predictive modeling and data analytics dashboard for risk profiling.", html_url: "https://github.com/Harsh-empire", stargazers_count: 8, forks_count: 1, language: "Jupyter Notebook", updated_at: new Date().toISOString() },
-        { id: 3, name: "Zero-Trust-Auth", description: "Secure WebSocket authentication layer with advanced cryptography.", html_url: "https://github.com/Harsh-empire", stargazers_count: 21, forks_count: 5, language: "TypeScript", updated_at: new Date().toISOString() },
-        { id: 4, name: "Algorithmic-Trading-Bot", description: "High-frequency trading bot simulation using Apache Kafka.", html_url: "https://github.com/Harsh-empire", stargazers_count: 32, forks_count: 8, language: "Java", updated_at: new Date().toISOString() },
+      const fallbackData: Repo[] = [
+        { id: 1, name: "tokentrim", description: REPO_METADATA["tokentrim"].description, html_url: "https://github.com/Harsh-empire/tokentrim", stargazers_count: 0, forks_count: 0, language: "TypeScript", updated_at: new Date().toISOString() },
+        { id: 2, name: "DermaBot-AI", description: REPO_METADATA["DermaBot-AI"].description, html_url: "https://github.com/Harsh-empire/DermaBot-AI", stargazers_count: 1, forks_count: 0, language: "Dart", updated_at: new Date().toISOString() },
+        { id: 3, name: "IT_Ticket_Triage", description: REPO_METADATA["IT_Ticket_Triage"].description, html_url: "https://github.com/Harsh-empire/IT_Ticket_Triage", stargazers_count: 1, forks_count: 0, language: "Python", updated_at: new Date().toISOString() },
+        { id: 4, name: "ChargeGuard-AI", description: REPO_METADATA["ChargeGuard-AI"].description, html_url: "https://github.com/Harsh-empire/ChargeGuard-AI", stargazers_count: 1, forks_count: 0, language: "Python", updated_at: new Date().toISOString() },
+        { id: 5, name: "forage-midas", description: REPO_METADATA["forage-midas"].description, html_url: "https://github.com/Harsh-empire/forage-midas", stargazers_count: 1, forks_count: 0, language: "Java", updated_at: new Date().toISOString() },
+        { id: 6, name: "AI-Autonomous-Software-Agent", description: REPO_METADATA["AI-Autonomous-Software-Agent"].description, html_url: "https://github.com/Harsh-empire/AI-Autonomous-Software-Agent", stargazers_count: 1, forks_count: 0, language: "Python", updated_at: new Date().toISOString() },
       ];
 
       try {
-        const res = await fetch("https://api.github.com/users/Harsh-empire/repos?sort=updated&per_page=10");
-        
-        if (!res.ok) {
+        const [userRes, reposRes] = await Promise.all([
+          fetch("https://api.github.com/users/Harsh-empire"),
+          fetch("https://api.github.com/users/Harsh-empire/repos?sort=updated&per_page=30"),
+        ]);
+
+        if (userRes.ok) {
+          const userData = await userRes.json();
+          if (typeof userData.public_repos === "number") {
+            setPublicRepoCount(userData.public_repos);
+          }
+        }
+
+        if (!reposRes.ok) {
           console.warn("Github API limit reached. Using fallback data.");
           setRepos(fallbackData);
           setLoading(false);
           return;
         }
-        
-        const data: Repo[] = await res.json();
-        const originalRepos = data.filter(r => r.name !== "portfolio").slice(0, 4);
-        
-        if (originalRepos.length > 0) {
-          setRepos(originalRepos);
+
+        const data: Repo[] = await reposRes.json();
+        const filtered = data
+          .filter((r) => r.name !== "Harsh-empire" && r.name !== "portfolio")
+          .map((r) => {
+            const meta = REPO_METADATA[r.name];
+            return {
+              ...r,
+              description: r.description || meta?.description || `Open-source repository for ${r.name.replace(/[-_]/g, " ")}.`,
+              language: r.language || meta?.language || "Code",
+            };
+          })
+          .sort((a, b) => {
+            const pa = REPO_METADATA[a.name]?.priority ?? 99;
+            const pb = REPO_METADATA[b.name]?.priority ?? 99;
+            if (pa !== pb) return pa - pb;
+            return new Date(b.updated_at).getTime() - new Date(a.updated_at).getTime();
+          })
+          .slice(0, 6);
+
+        if (filtered.length > 0) {
+          setRepos(filtered);
         } else {
           setRepos(fallbackData);
         }
@@ -173,7 +270,9 @@ export default function GithubMatrix() {
         <FadeUp delay={0.3} y={40} className="w-full h-[300px] md:h-[400px] bg-neutral-900/50 border border-[#00ffcc]/10 rounded-3xl overflow-hidden relative mb-16 shadow-[0_0_50px_rgba(0,255,204,0.03)]">
           <div className="absolute top-6 left-6 z-10 flex items-center gap-3">
             <FiGithub className="text-[#00ffcc] w-5 h-5" />
-            <span className="text-[#00ffcc] text-xs tracking-widest uppercase font-mono">Live Contribution Matrix</span>
+            <span className="text-[#00ffcc] text-xs tracking-widest uppercase font-mono">
+              @Harsh-empire • {publicRepoCount} Live Repositories
+            </span>
           </div>
           
           <Canvas camera={{ position: [0, 18, 22], fov: 45 }}>
@@ -200,7 +299,7 @@ export default function GithubMatrix() {
         {/* Live Repositories Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {loading ? (
-             [1, 2, 3, 4].map(i => (
+             [1, 2, 3, 4, 5, 6].map(i => (
                <div key={i} className="h-48 bg-white/5 animate-pulse rounded-2xl border border-white/5" />
              ))
           ) : (

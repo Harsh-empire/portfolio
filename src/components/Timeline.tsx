@@ -145,16 +145,16 @@ function SpiralCar3D({ scrollYProgress }: { scrollYProgress: any }) {
 
 const experiences = [
   {
-    role: "ai intern",
-    company: "machine learning & nlp operations",
-    year: "jan 2026 - present",
-    body: "engineered predictive models using scikit-learn and pandas to enhance data-driven decision-making. developed nlp pipelines for sentiment analysis and text classification via nltk and spacy libraries. deployed model endpoints via restful apis using the flask framework.",
+    role: "ai & full-stack systems builder",
+    company: "llm agents, ml pipelines & mobile ai",
+    year: "2026 - present",
+    body: "built aegis (adversarial builder/hacker ide with verified patch gate & 100+ pytest tests), benchmarked 6 nlp models on 53k tickets (93.6% top-3 accuracy), engineered chargeguard ai with sql-grounded local llms, and shipped dermabot-ai on flutter + tflite.",
   },
   {
     role: "java developer intern",
-    company: "backend systems development",
-    year: "jul 2025 - dec 2025",
-    body: "architected real-time client-server chat applications using java sockets for multi-client concurrency. implemented recommendation engines with apache mahout, utilizing pearson similarity for personalization. optimized system maintainability by applying robust oop principles and clean coding standards.",
+    company: "elitetech • remote",
+    year: "jun 2025 - aug 2025",
+    body: "built a real-time multi-client chat app using java sockets and multithreading (one handler thread per client, messages broadcast to all clients) and a user-based product recommender with apache mahout and pearson similarity.",
   }
 ];
 

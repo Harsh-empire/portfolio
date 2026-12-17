@@ -42,7 +42,7 @@ export default function SkillsMatrix() {
                    architecting scalable neural networks, large language models, and automated inference pipelines.
                  </p>
                  <div className="flex flex-wrap gap-2">
-                   {["pytorch", "tensorflow", "llms", "computer vision", "nlp"].map(tag => (
+                   {["scikit-learn", "xgboost", "transformers", "sentence-bert", "tflite", "ollama"].map(tag => (
                      <span key={tag} className="px-3 py-1.5 rounded-full border border-white/10 bg-white/5 text-white/70 text-[10px] font-mono uppercase tracking-widest backdrop-blur-sm">
                        {tag}
                      </span>
@@ -97,10 +97,10 @@ export default function SkillsMatrix() {
               </div>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-6">
                  {[
-                   { name: "python", val: "95%" },
-                   { name: "typescript", val: "90%" },
-                   { name: "go", val: "80%" },
-                   { name: "c++", val: "75%" }
+                   { name: "python", val: "96%" },
+                   { name: "java", val: "92%" },
+                   { name: "dart / flutter", val: "86%" },
+                   { name: "sql / ts", val: "88%" }
                  ].map((lang, idx) => (
                    <div key={lang.name} className="flex flex-col gap-3">
                      <span className="text-white/80 text-[10px] font-mono uppercase tracking-widest">{lang.name}</span>
@@ -121,7 +121,7 @@ export default function SkillsMatrix() {
                   <Cloud className="w-5 h-5 text-white/60" />
                   <h3 className="text-white text-lg font-medium tracking-tight lowercase">infra</h3>
                 </div>
-                <p className="text-white/50 text-[10px] uppercase font-mono tracking-widest mt-2">docker • k8s</p>
+                <p className="text-white/50 text-[10px] uppercase font-mono tracking-widest mt-2">fastapi • docker • gh actions • pytest</p>
               </div>
               <Layers className="w-12 h-12 text-white/5 group-hover:text-white/20 transition-colors duration-500 self-end mt-4" />
             </div>

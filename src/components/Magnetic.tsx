@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import { motion } from "framer-motion";
 
-export function Magnetic({ children }: { children: React.ReactNode }) {
+export function Magnetic({ children, className = "inline-block relative z-10" }: { children: React.ReactNode, className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const [position, setPosition] = useState({ x: 0, y: 0 });
 
@@ -14,7 +14,7 @@ export function Magnetic({ children }: { children: React.ReactNode }) {
     const middleY = clientY - (top + height / 2);
     
     // Adjust the divisor (e.g., 4) to control the magnetic strength
-    setPosition({ x: middleX / 4, y: middleY / 4 });
+    setPosition({ x: middleX / 8, y: middleY / 8 }); // Reduced strength for larger blocks
   };
 
   const reset = () => {
@@ -29,7 +29,7 @@ export function Magnetic({ children }: { children: React.ReactNode }) {
       onMouseLeave={reset}
       animate={{ x, y }}
       transition={{ type: "spring", stiffness: 150, damping: 15, mass: 0.1 }}
-      className="inline-block relative z-10"
+      className={className}
     >
       {children}
     </motion.div>

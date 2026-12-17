@@ -7,60 +7,129 @@ import LiquidImage from "@/components/LiquidImage";
 
 const projects = [
   {
-    title: "genai data analytics",
-    company: "tata simulation",
-    description: "performed risk profiling and delinquency prediction using ai-driven predictive modeling for collection strategies. synthesized complex datasets into high-impact business storytelling reports.",
-    tech: ["python", "genai", "data analytics", "predictive modeling"],
-    language: "python",
-    image: "/projects/genai_analytics.png",
-    keyFeatures: [
-      "Built random forest and gradient boosting models",
-      "Engineered 50+ risk profile features",
-      "Synthesized business storytelling dashboards"
-    ],
-    accomplishments: [
-      { metric: "15%", label: "reduction in delinquency" },
-      { metric: "98%", label: "model accuracy" },
-      { metric: "1.2M+", label: "customers profiled" },
-      { metric: "4x", label: "faster reporting" }
-    ]
-  },
-  {
-    title: "cyber security transformation",
-    company: "deloitte simulation",
-    description: "completed intensive tracks in cyber security, technology development, and data analytics. practiced enterprise-level coding standards and security-first development protocols.",
-    tech: ["cyber security", "data analytics", "enterprise standards"],
+    title: "aegis: adversarial builder/hacker ide",
+    company: "flagship • python / fastapi / ollama",
+    description:
+      "local-first web ide where an llm generates flask apps, a rule-based fuzzer probes them, and a verified patch gate accepts fixes only if exploits stop reproducing and valid routes still pass.",
+    tech: ["python", "fastapi", "ollama", "pytest", "github actions"],
     language: "python",
     image: "/projects/cyber_security.png",
+    githubUrl: "https://github.com/Harsh-empire",
     keyFeatures: [
-      "Audited TLS configurations and zero-trust protocols",
-      "Analyzed malware behavior and attack vectors",
-      "Drafted enterprise security incident reports"
+      "Verified Patch Gate with automatic rollback on failed fixes",
+      "100+ automated pytest tests running on Linux & Windows CI",
+      "Hardened IDE against path-traversal, cross-site WebSocket & unsafe installs"
     ],
     accomplishments: [
-      { metric: "0-Day", label: "vulnerabilities patched" },
-      { metric: "100%", label: "compliance achieved" },
-      { metric: "Tier 1", label: "security protocols" },
-      { metric: "24/7", label: "threat monitoring" }
+      { metric: "100+", label: "automated tests" },
+      { metric: "Zero", label: "unverified patches" },
+      { metric: "Local", label: "ollama llm runtime" },
+      { metric: "CI/CD", label: "linux & windows" }
     ]
   },
   {
-    title: "advanced software engineering",
-    company: "walmart global tech simulation",
-    description: "applied advanced data structures and software architecture to optimize relational database systems for enterprise scale.",
-    tech: ["java", "sql", "software architecture", "data structures"],
-    language: "java",
-    image: "/projects/software_engineering.png",
+    title: "it support ticket triage",
+    company: "ml benchmarking • 53k tickets",
+    description:
+      "benchmarked six nlp architectures across 53k synthetic english/german support tickets routed into 52 enterprise queues using hybrid distilbert + sentence-bert.",
+    tech: ["python", "distilbert", "sentence-bert", "xgboost", "scikit-learn"],
+    language: "python",
+    image: "/projects/genai_analytics.png",
+    githubUrl: "https://github.com/Harsh-empire/IT_Ticket_Triage",
     keyFeatures: [
-      "Implemented concurrent hash maps for caching",
-      "Designed distributed SQL database schemas",
-      "Optimized enterprise JVM heap configurations"
+      "Evaluated TF-IDF + LR/XGBoost, Sentence-BERT, DistilBERT, BERT & Hybrid",
+      "Full evaluation suite: accuracy, weighted F1, top-3 accuracy, latency",
+      "Routed bilingual English/German tickets across 52 queues"
     ],
     accomplishments: [
-      { metric: "60%", label: "faster query times" },
-      { metric: "10k+", label: "requests per second" },
-      { metric: "O(1)", label: "cache access time" },
-      { metric: "99.9%", label: "system uptime" }
+      { metric: "74.2%", label: "hybrid accuracy" },
+      { metric: "93.6%", label: "top-3 accuracy" },
+      { metric: "53K", label: "tickets benchmarked" },
+      { metric: "+18.9%", label: "over best baseline" }
+    ]
+  },
+  {
+    title: "chargeguard ai",
+    company: "razorpayai builder challenge",
+    description:
+      "chargeback-dispute assistant that queries transaction, shipping, and login evidence via sql and drafts bank-ready dispute letters with a local llm and analyst approval gate.",
+    tech: ["python", "fastapi", "streamlit", "sqlite", "ollama"],
+    language: "python",
+    image: "/projects/cyber_security.png",
+    githubUrl: "https://github.com/Harsh-empire/ChargeGuard-AI",
+    keyFeatures: [
+      "Constrained local LLM to format strictly SQL-retrieved evidence",
+      "Deterministic template fallback & mandatory human analyst approval",
+      "Eliminates hallucinated facts in bank-ready dispute letters"
+    ],
+    accomplishments: [
+      { metric: "SQL", label: "grounded evidence" },
+      { metric: "0", label: "invented facts" },
+      { metric: "Local", label: "ollama + fallback" },
+      { metric: "FastAPI", label: "dispute backend" }
+    ]
+  },
+  {
+    title: "dermabot-ai (dermalab)",
+    company: "mobile ai • flutter & tflite",
+    description:
+      "android skincare wellness app featuring on-device tflite analysis (mobilenetv3small), ml kit face detection, barcode product matching, and an openai-powered assistant with offline fallback.",
+    tech: ["flutter", "dart", "tflite", "ml kit", "openai api"],
+    language: "dart",
+    image: "/projects/genai_analytics.png",
+    githubUrl: "https://github.com/Harsh-empire/DermaBot-AI",
+    keyFeatures: [
+      "On-device MobileNetV3Small inference + ML Kit face detection",
+      "Salted PBKDF2 auth & keys stored in flutter_secure_storage",
+      "9 unit/widget tests automated via GitHub Actions CI"
+    ],
+    accomplishments: [
+      { metric: "On-Device", label: "tflite inference" },
+      { metric: "PBKDF2", label: "salted security" },
+      { metric: "Offline", label: "fallback assistant" },
+      { metric: "9 Tests", label: "github actions ci" }
+    ]
+  },
+  {
+    title: "jpmc forage midas",
+    company: "jpmorgan chase simulation",
+    description:
+      "financial transaction processing service integrating spring boot rest controllers, apache kafka event streams, and relational h2 ledger persistence.",
+    tech: ["java", "spring boot", "apache kafka", "rest apis", "h2"],
+    language: "java",
+    image: "/projects/software_engineering.png",
+    githubUrl: "https://github.com/Harsh-empire/forage-midas",
+    keyFeatures: [
+      "Kafka topic consumers processing live transaction payloads",
+      "Spring Boot REST endpoints & H2 relational balance persistence",
+      "Concurrent ledger integrity & incentive API integration"
+    ],
+    accomplishments: [
+      { metric: "Kafka", label: "event streaming" },
+      { metric: "Spring", label: "rest microservices" },
+      { metric: "H2", label: "sql persistence" },
+      { metric: "JPMC", label: "forage certified" }
+    ]
+  },
+  {
+    title: "tokentrim",
+    company: "github • typescript open source",
+    description:
+      "token optimization and context compression utility built in typescript to reduce llm prompt overhead and keep agentic context windows lean.",
+    tech: ["typescript", "llm tooling", "token optimization", "node.js"],
+    language: "typescript",
+    image: "/projects/software_engineering.png",
+    githubUrl: "https://github.com/Harsh-empire/tokentrim",
+    keyFeatures: [
+      "Smart token pruning and prompt compression heuristics",
+      "TypeScript-first API for LLM pipelines and CLI workflows",
+      "Reduces inference latency and context token spend"
+    ],
+    accomplishments: [
+      { metric: "TS", label: "strict typed" },
+      { metric: "LLM", label: "context trimmer" },
+      { metric: "Fast", label: "low-overhead pass" },
+      { metric: "OSS", label: "github repo" }
     ]
   }
 ];
@@ -84,16 +153,14 @@ export default function ProjectsSection() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
             {projects.map((project, i) => (
-              <FadeUp key={i} delay={0.1 + i * 0.1} y={40} className={i === 2 ? "md:col-span-2 md:w-1/2 md:mx-auto" : ""}>
-                <button 
+              <FadeUp key={i} delay={0.1 + i * 0.08} y={40}>
+                <button
                   onClick={() => setModalData(project)}
-                  data-cursor="view" 
+                  data-cursor="view"
                   className="block w-full text-left outline-none"
                 >
                   <TiltCard className="w-full h-full">
                     <div className="bg-black/85 backdrop-blur-sm border border-white/5 rounded-3xl p-6 lg:p-8 hover:border-white/20 transition-colors h-full flex flex-col group">
-                      
-                      {/* WebGL Liquid Image Container */}
                       <div className="w-full h-48 md:h-64 bg-[#050505] rounded-2xl mb-8 overflow-hidden relative border border-white/5 group-hover:border-[#00ffcc]/30 transition-colors">
                         <LiquidImage imageUrl={project.image} />
                       </div>
@@ -133,10 +200,10 @@ export default function ProjectsSection() {
         </div>
       </section>
 
-      <HologramModal 
-        isOpen={!!modalData} 
-        onClose={() => setModalData(null)} 
-        data={modalData} 
+      <HologramModal
+        isOpen={!!modalData}
+        onClose={() => setModalData(null)}
+        data={modalData}
       />
     </>
   );
