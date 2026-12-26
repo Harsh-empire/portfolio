@@ -14,7 +14,7 @@ const projects = [
     tech: ["python", "fastapi", "ollama", "pytest", "github actions"],
     language: "python",
     image: "/projects/cyber_security.png",
-    githubUrl: "https://github.com/Harsh-empire",
+    githubUrl: "https://github.com/Harsh-empire/AI-Autonomous-Software-Agent",
     keyFeatures: [
       "Verified Patch Gate with automatic rollback on failed fixes",
       "100+ automated pytest tests running on Linux & Windows CI",
@@ -112,6 +112,49 @@ const projects = [
     ]
   },
   {
+    title: "bloop — co-op fitness pwa",
+    company: "full-stack • react 19 & supabase",
+    description:
+      "co-op fitness pwa built with react 19, tailwind css, framer motion, and supabase featuring anonymous auth, row-level security (rls), realtime multi-device sync, and schema-level privacy.",
+    tech: ["react 19", "tailwind css", "framer motion", "supabase", "pwa"],
+    language: "typescript",
+    image: "/projects/software_engineering.png",
+    githubUrl: "https://github.com/Harsh-empire/Bloop",
+    liveUrl: "https://bloop-eight-self.vercel.app",
+    keyFeatures: [
+      "Anonymous Auth with strict Supabase Row-Level Security (RLS)",
+      "Realtime multi-device sync & schema-level privacy isolation",
+      "Fluid Framer Motion micro-interactions in an installable PWA"
+    ],
+    accomplishments: [
+      { metric: "RLS", label: "schema privacy" },
+      { metric: "Live", label: "realtime sync" },
+      { metric: "React 19", label: "modern pwa" },
+      { metric: "Vercel", label: "deployed app" }
+    ]
+  },
+  {
+    title: "temporal-aware rag",
+    company: "newsroom knowledge intelligence",
+    description:
+      "time-aware retrieval-augmented generation engine for evolving news streams using exponential time-decay scoring and dynamic document deprecation (deprecated / superseded_by).",
+    tech: ["python", "rag", "time-decay scoring", "knowledge graph", "llm"],
+    language: "python",
+    image: "/projects/genai_analytics.png",
+    liveUrl: "https://temporal-aware-rag.vercel.app",
+    keyFeatures: [
+      "Exponential time-decay ranking for fresh breaking-news retrieval",
+      "Dynamic deprecation lifecycle (DEPRECATED / superseded_by links)",
+      "Prevents stale or contradicted facts in newsroom RAG answers"
+    ],
+    accomplishments: [
+      { metric: "Decay", label: "temporal ranking" },
+      { metric: "Zero", label: "stale citations" },
+      { metric: "RAG", label: "newsroom intel" },
+      { metric: "Vercel", label: "live demo" }
+    ]
+  },
+  {
     title: "tokentrim",
     company: "github • typescript open source",
     description:
@@ -120,6 +163,7 @@ const projects = [
     language: "typescript",
     image: "/projects/software_engineering.png",
     githubUrl: "https://github.com/Harsh-empire/tokentrim",
+    liveUrl: "https://tokentrim-ten.vercel.app",
     keyFeatures: [
       "Smart token pruning and prompt compression heuristics",
       "TypeScript-first API for LLM pipelines and CLI workflows",
@@ -129,7 +173,7 @@ const projects = [
       { metric: "TS", label: "strict typed" },
       { metric: "LLM", label: "context trimmer" },
       { metric: "Fast", label: "low-overhead pass" },
-      { metric: "OSS", label: "github repo" }
+      { metric: "Live", label: "web app & oss" }
     ]
   }
 ];

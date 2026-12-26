@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { X, Award, Shield, Code, Server, Brain } from "lucide-react";
+import { X, Award, Shield, Code, Server, Brain, Trophy, Briefcase, Sparkles } from "lucide-react";
 import { useCyberSound } from "@/hooks/useCyberSound";
 
 interface Certificate {
@@ -45,9 +45,10 @@ const certificates: Certificate[] = [
   },
   {
     id: "cert-4",
-    title: "Oracle Certified: AI Foundations Associate",
+    title: "Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate",
     issuer: "Oracle",
     type: "Certification",
+    image: "/certs/oracle-ai-foundations.png",
     icon: <Brain className="w-5 h-5" />,
   },
   {
@@ -55,6 +56,7 @@ const certificates: Certificate[] = [
     title: "Gen AI Engineering Mastermind",
     issuer: "Outskill",
     type: "Certification",
+    image: "/certs/outskill-genai-mastermind.png",
     icon: <Brain className="w-5 h-5" />,
   },
   {
@@ -72,6 +74,91 @@ const certificates: Certificate[] = [
     type: "Course",
     image: "/certs/nestle-resilience.png",
     icon: <Brain className="w-5 h-5" />,
+  },
+  {
+    id: "cert-8",
+    title: "Generative AI Unleashing",
+    issuer: "Infosys Springboard",
+    type: "Certification",
+    image: "/certs/infosys-genai-unleashing.png",
+    icon: <Sparkles className="w-5 h-5" />,
+  },
+  {
+    id: "cert-9",
+    title: "Java Developer 6-Week Internship",
+    issuer: "ELiteTech Intern",
+    type: "Internship",
+    image: "/certs/elitetech-java-internship.png",
+    icon: <Briefcase className="w-5 h-5" />,
+  },
+  {
+    id: "cert-10",
+    title: "TECHNOPIA–2026: Code and Solve Challenge",
+    issuer: "Presidency University",
+    type: "Competition",
+    image: "/certs/presidency-technopia-2026.png",
+    icon: <Trophy className="w-5 h-5" />,
+  },
+  {
+    id: "cert-11",
+    title: "Certified AI Product & Content Creation Specialist",
+    issuer: "be10x",
+    type: "Certification",
+    image: "/certs/be10x-ai-product-specialist.png",
+    icon: <Sparkles className="w-5 h-5" />,
+  },
+  {
+    id: "cert-12",
+    title: "AI Tools & Claude Workshop",
+    issuer: "be10x",
+    type: "Workshop",
+    image: "/certs/be10x-ai-tools-workshop.png",
+    icon: <Brain className="w-5 h-5" />,
+  },
+  {
+    id: "cert-13",
+    title: "Software Engineering Job Simulation",
+    issuer: "JPMorgan Chase & Co.",
+    type: "Simulation",
+    image: "/certs/jpmorgan-swe.png",
+    icon: <Code className="w-5 h-5" />,
+    isVirtualInternship: true,
+  },
+  {
+    id: "cert-14",
+    title: "Cybersecurity Analyst Job Simulation",
+    issuer: "TATA (Forage)",
+    type: "Simulation",
+    image: "/certs/tata-cybersecurity.png",
+    icon: <Shield className="w-5 h-5" />,
+    isVirtualInternship: true,
+  },
+  {
+    id: "cert-15",
+    title: "GenAI Powered Data Analytics Job Simulation",
+    issuer: "TATA (Forage)",
+    type: "Simulation",
+    image: "/certs/tata-genai-analytics.png",
+    icon: <Brain className="w-5 h-5" />,
+    isVirtualInternship: true,
+  },
+  {
+    id: "cert-16",
+    title: "Data Analytics Job Simulation",
+    issuer: "Deloitte (Forage)",
+    type: "Simulation",
+    image: "/certs/deloitte-data-analytics.png",
+    icon: <Code className="w-5 h-5" />,
+    isVirtualInternship: true,
+  },
+  {
+    id: "cert-17",
+    title: "Operations Job Simulation",
+    issuer: "Goldman Sachs (Forage)",
+    type: "Simulation",
+    image: "/certs/goldman-sachs-operations.png",
+    icon: <Server className="w-5 h-5" />,
+    isVirtualInternship: true,
   }
 ];
 

@@ -12,6 +12,7 @@ export type ModalData = {
   outputLog?: string;
   image?: string;
   githubUrl?: string;
+  liveUrl?: string;
   language?: string;
   accomplishments?: { metric: string; label: string }[];
   keyFeatures?: string[];
@@ -101,18 +102,31 @@ export function HologramModal({ isOpen, onClose, data }: HologramModalProps) {
                   </div>
                 )}
 
-                {data.githubUrl && (
-                  <a 
-                    href={data.githubUrl} 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-6 py-3 border border-[#00ffcc]/30 text-[#00ffcc] hover:bg-[#00ffcc]/10 transition-colors uppercase tracking-widest text-xs mt-8"
-                  >
-                    <FiGithub className="w-4 h-4" />
-                    View Repository
-                    <FiExternalLink className="w-3 h-3 ml-1" />
-                  </a>
-                )}
+                <div className="flex flex-wrap gap-3 mt-8">
+                  {data.githubUrl && (
+                    <a 
+                      href={data.githubUrl} 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-6 py-3 border border-[#00ffcc]/30 text-[#00ffcc] hover:bg-[#00ffcc]/10 transition-colors uppercase tracking-widest text-xs"
+                    >
+                      <FiGithub className="w-4 h-4" />
+                      View Repository
+                      <FiExternalLink className="w-3 h-3 ml-1" />
+                    </a>
+                  )}
+                  {data.liveUrl && (
+                    <a 
+                      href={data.liveUrl} 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-6 py-3 bg-[#00ffcc]/10 border border-[#00ffcc]/40 text-white hover:bg-[#00ffcc]/20 transition-colors uppercase tracking-widest text-xs"
+                    >
+                      Live Demo
+                      <FiExternalLink className="w-3 h-3 ml-1 text-[#00ffcc]" />
+                    </a>
+                  )}
+                </div>
               </div>
 
               {/* Right Column: Output / Image / Accomplishments */}
