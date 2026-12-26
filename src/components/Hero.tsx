@@ -31,7 +31,7 @@ export default function Hero() {
           <div className="flex items-center gap-3 px-4 py-2 rounded-full border border-white/10 bg-white/5 backdrop-blur-md">
             <div className="w-2 h-2 rounded-full bg-white animate-pulse" />
             <span className="text-white/60 text-xs tracking-widest uppercase">
-              available for select engagements — 2026
+              ai consultant • available for select engagements — 2026
             </span>
           </div>
         </FadeUp>
@@ -47,7 +47,7 @@ export default function Hero() {
 
         {/* Subhead */}
         <FadeUp delay={0.9} y={24} as="p" className="text-white/60 text-sm md:text-base max-w-md leading-relaxed">
-          we construct end-to-end ai automation systems and high-performance neural architecture.
+          ai consultant &amp; engineer constructing end-to-end ai automation systems, rag pipelines, and high-performance neural architecture.
         </FadeUp>
 
         {/* CTAs */}
