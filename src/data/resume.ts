@@ -2,7 +2,7 @@ export const resumeData = {
   name: "Harsh Kumar",
   title: "AI Consultant & Full-Stack AI / Backend Developer",
   email: "harahkr2004@gmail.com",
-  phone: "+91 6200852927",
+  phone: "Available via contact form",
   location: "Bangalore, India",
   linkedin: "linkedin.com/in/harshkumar-ai",
   github: "github.com/Harsh-empire",
